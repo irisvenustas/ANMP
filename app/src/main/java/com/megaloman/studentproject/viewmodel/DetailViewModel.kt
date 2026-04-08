@@ -1,12 +1,15 @@
 package com.megaloman.studentproject.viewmodel
 import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.android.volley.Request
 import com.android.volley.RequestQueue
+import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.megaloman.studentproject.model.Student
 
-class DetailViewModel(application: Application): ViewModel() {
+class DetailViewModel(application: Application): AndroidViewModel(application) {
     val studentLD = MutableLiveData<Student>() //ini bukan array list!!!
     val TAG:String = "Volley Tag"
     var queue: RequestQueue?= null
@@ -17,6 +20,10 @@ class DetailViewModel(application: Application): ViewModel() {
 //            "16055", "Nonie", "1998/03/28", "5718444778", "http://dummyimage.com/75x100"
 //                    + ".jpg/cc0000/ffffff"
 //        )
+
+        val stringRequest = StringRequest(Request.Method.GET, url, {}, {})
+        stringRequest.tag = TAG
+        queue?.add(stringRequest)
         studentLD.value = student
     }
 }
