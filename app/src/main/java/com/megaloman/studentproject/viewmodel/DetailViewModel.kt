@@ -1,5 +1,6 @@
 package com.megaloman.studentproject.viewmodel
 import android.app.Application
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -11,6 +12,7 @@ import com.megaloman.studentproject.model.Student
 
 class DetailViewModel(application: Application): AndroidViewModel(application) {
     val studentLD = MutableLiveData<Student>() //ini bukan array list!!!
+    val errorLD = MutableLiveData<Boolean>()
     val TAG:String = "Volley Tag"
     var queue: RequestQueue?= null
     fun fetch(student: Student) {
@@ -21,7 +23,11 @@ class DetailViewModel(application: Application): AndroidViewModel(application) {
 //                    + ".jpg/cc0000/ffffff"
 //        )
 
-        val stringRequest = StringRequest(Request.Method.GET, url, {}, {})
+        val stringRequest = StringRequest(Request.Method.GET, url,
+            {},
+            {
+                Log.d("volley_status", it.message.toString())
+            })
         stringRequest.tag = TAG
         queue?.add(stringRequest)
         studentLD.value = student
